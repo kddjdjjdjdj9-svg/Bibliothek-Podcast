@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#111827" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="PodLibrary" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>PodLibrary – Standardstimme</title>
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">KOSTENLOS · OHNE MINUTENLIMIT</p>
+      <h1>PodLibrary</h1>
+    </div>
+    <button id="installBtn" class="icon-btn hidden" aria-label="App installieren">＋</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="kicker">FOLGE 1</p>
+      <h2>Markt, Kunde und die eine große Idee</h2>
+      <p>Die App verwendet die normale deutsche Stimme deines iPhones. Keine alte MP3 und keine Roboterdatei.</p>
+      <button id="playBtn" class="primary-btn">Abspielen</button>
+    </section>
+
+    <section class="card player-card">
+      <div class="status-row">
+        <span id="statusText">Bereit.</span>
+        <span id="progressText">0 %</span>
+      </div>
+      <input id="progress" class="seek" type="range" min="0" max="100" value="0" />
+
+      <div class="current-box">
+        <small>GERADE VORGELESEN</small>
+        <p id="currentText">—</p>
+      </div>
+
+      <div class="controls">
+        <button id="backBtn" class="round-btn" aria-label="Zurück">↶<small>zurück</small></button>
+        <button id="restartBtn" class="round-btn" aria-label="Von vorn">⏮<small>Start</small></button>
+        <button id="forwardBtn" class="round-btn" aria-label="Vor">↷<small>vor</small></button>
+      </div>
+
+      <div class="settings-grid">
+        <label>
+          <span>Deutsche Stimme</span>
+          <select id="voiceSelect"></select>
+        </label>
+        <label>
+          <span>Tempo</span>
+          <select id="rateSelect">
+            <option value="0.78">Sehr langsam</option>
+            <option value="0.86">Langsam</option>
+            <option value="0.92">Normal und deutlich</option>
+            <option value="1">Normal</option>
+            <option value="1.12">Schneller</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="card note">
+      <h3>Wichtig auf dem iPhone</h3>
+      <p>Öffne die App in Safari und lass den Bildschirm während des Hörens an. Die Stimme kommt direkt vom iPhone und kostet keine Sprachminuten.</p>
+    </section>
+
+    <details class="card transcript-card">
+      <summary>Komplettes Skript anzeigen</summary>
+      <pre id="transcript"></pre>
+    </details>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
